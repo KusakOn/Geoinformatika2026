@@ -1,0 +1,193 @@
+import random as rn
+import matplotlib.pyplot as plt
+import numpy as np
+import rasterio as rs
+
+class Bod:
+
+    def __init__(self, souradnice, typ_pokryvu = None ):
+        self.souradnice = souradnice
+        self.corine = typ_pokryvu
+
+
+    def nejblizsi (self, kandidati):             # Najdeme nejblizsi bod ze seznamu kandidatu
+        minimum = 0
+        nalez = False
+        for prvek in kandidati:
+            vzdalenost( self, prvek)
+            if (vzdalenost < minimum or nalez == False):
+                minimim = vzdalenost
+                nalez = prvek
+
+        return prvek
+
+    def zarad_bod (self, tridy):                  #Priradi bod do tridy k nejblizsimu centroidu
+        kam = self.nejblizsi( tridy)
+        kam.prvky.append(self)
+
+
+
+class Trida:
+
+    def __init__(self, prvky, bod):
+        self.centroid = bod
+        self.prvky = prvky
+
+    def aktualizuj_centroid(self):
+
+        delka = len(self.centroid.souradnice)
+        souradnice = [ 0 for x in range (delka)]
+        for x in self.prvky:
+            for p in range (delka):
+                souradnice[p] += x.souradnice[p]
+
+        if len(self.prvky) != 0:
+            for p in range (delka):
+                souradnice[p] = souradnice[p] / len(self.prvky)
+        novy = Bod(souradnice)
+
+        pohyb = vzdalenost(self.centroid, novy)
+
+        self.centroid = novy
+        return novy
+
+    
+def vzdalenost (bod_1, bod_2):                  # Vzdalenost 2 bodu euklidovsky - jelikoz jde jen o porovnani, neodmocnujeme!!!!
+
+    euklid = 0
+    for x in range(len(bod_1.souradnice)):
+        euklid += (abs(bod_1.sporadnice[x] - bod_2.souradnice[x]))**2
+    return euklid
+
+
+def prumer_2_bodu(bod_1, bod_2):                         # Najde bod presne v puli usecky mezi bod_1 a bod_2
+    rozmer = len(bod_1.souradnice)
+    souradnic = [0 for _ in range (rozmer)]
+    for p in range (rozmer):
+        souradnic [p] = (bod_1.souradnice[p] + bod_2.souradnice[p])/2
+    return souradnic
+
+
+def k_prumer (k, rozsah, seznam_bodu):      #Vlastni implemenetace metody k-means - pocet trid musi byt na vstupu
+
+    pozic = len(seznam_bodu[0].souradnice)
+    seznam_trid = []
+
+    for x in range (k):                    # Vytvorim k-trid
+        umisteni = []
+        for y in range (pozic -1):
+            umisteni.append(rn.random(rozsah[y][0], rozsah[y][1]))     #Souradnice cetra nahodne v rozsahu dat
+
+        novy_centroid = Bod(umisteni)
+        seznam_trid.append(Trida({},novy_centroid))
+    
+    pocitadlo = 0
+    zastavit = False
+
+    while zastavit or pocitadlo == 1000:                               # Iterujeme pohyby centra, zastavime pokud - A moc opakovani, nebo B centroidy se moc nehybou
+        presnost = iterace(seznam_bodu, seznam_trid)                   # Jedna iterace
+
+        if (pocitadlo > 10 and presnost < 100):             
+            zastavit = True
+
+        pocitadlo += 1
+
+    return seznam_trid
+
+
+def iterace ( seznam_bodu, seznam_trid):            # Jedna iterace s pohybem centroidu
+
+    for trida in seznam_trid:                       # Kazdou tridu nema na zacatku zadny prvek
+        trida.prvky={}
+    for bod in seznam_bodu:                         # Kazdy bod priradime k nejblizsi
+        bod.zarad_bod(seznam_trid)
+
+    pohyby = []                                     # Seznam vzdalenosti |stary_centroid - novy_centorid|
+    for trida in seznam_trid:                       # Nyni aktualizujeme centroid
+        a = trida.aktualizuj_centroid()
+        pohyby.append(a)
+
+    return vzdalenost(Bod([0 for _ in range(len(seznam_bodu[0].souradnice))]  , Bod(pohyby)))       # Resime velikost chyboveho vektoru
+
+
+def rozsah_dat (seznam_bodu):             # Určí minim a maximum každé souradnice
+    rozsah= []
+    for pozice in range(len(seznam_bodu[0].souradnice)):
+        minimum = seznam_bodu[0].souradnice[pozice]
+        maximum = seznam_bodu[0].souradnice[pozice]
+        for bod in seznam_bodu:
+            if bod.souradnice[pozice] > maximum:
+                maximum = bod.souradnice[pozice]
+            if bod.souradnice[pozice] < minimum:
+                minimum = bod.souradnice[pozice]
+        rozsah.append( (minimum, maximum))
+    return rozsah                             #seznam dvojic (min, max)
+
+
+
+def vytvor_chybovou_matici (k, rozsah_dat):
+    pass
+
+def plotuj(seznam_bodu, seznam_trid, souradnice):     # Kontrola vysledku - Kazdy bod ma mnoho souradnic - proto si ukazeme jen prumet dvou
+    X =[]
+    Y =[]
+    trida =[]
+
+    osa_1 = souradnice[0]                             #Souradnice je dvojice intu, odpovidajich pouzitym souradnice
+    osa_2 = souradnice[1]
+
+    for bod in seznam_bodu:
+        X.append(bod.souradnice(osa_1))
+        Y.append(bod.souradnice(osa_2))
+        for x in range(len(seznam_trid)):
+            if bod in seznam_trid[x].prvky:           #Prislusnot ke tride je reprezenotavana cislem 0 ... k-1
+                trida.append(x)
+
+
+    colormap = []
+    zaplava_barev= ["r", "g", "b", "m", "y", "c", "k", "w"]
+    for x in range(len(seznam_trid)):
+        colormap.append(zaplava_barev[x])
+    plt.scatter(X,Y, c=colormap[trida])
+    plt.title("Neco")
+    plt.show()
+
+
+
+seznam_bodu = vytvor_body()                                #Ulozime vsechny pouzivane body do seznamu
+rozsah = rozsah_dat(seznam_bodu)
+seznam_trid = k_prumer(5, rozsah, seznam_bodu )
+
+
+
+def vytvor_body():
+    pass
+
+
+
+class bod_dendrogramu:
+
+    def __init__(self, dite_1 = None , dite_2 = None, bod= None):
+        if dite_1 == None:
+            self.bod = bod
+        else:
+            self.souradnice = prumer_2_bodu(dite_1, dite_2)
+
+
+def vytvor_matici_sousednosti(seznam_bodu):
+    vysledek = np.zeros(len(seznam_bodu), len(seznam_bodu))
+    for i in range (len(seznam_bodu)):
+        for j in range (len(seznam_bodu)):
+            vysledek[i][j] = vzdalenost (seznam_bodu[i], seznam_bodu[j])
+    return vysledek
+
+
+def sestav_dendogram(seznam_bodu):
+    reseny_dendogram = []
+    for m in seznam_bodu:
+        reseny_dendogram.append(bod_dendrogramu(bod = m))
+
+
+
+def minimum_matice ():
+    pass   # Možná stačí v knihovně
