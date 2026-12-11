@@ -191,3 +191,32 @@ def sestav_dendogram(seznam_bodu):
 
 def minimum_matice ():
     pass   # Možná stačí v knihovně
+
+
+
+
+
+
+
+# Vyuziti knihovny
+
+
+from sklearn.cluster import KMeans
+ciste_souradnice = np.array([])
+
+for bod in seznam_bodu:
+    ciste_souradnice[0].append(bod.souradnice)
+
+pocet_klasteru = 5
+kmeans = KMeans(n_clusters= pocet_klasteru, random_state=0, n_init="auto").fit(ciste_souradnice)
+stredy = kmeans.cluster_centers_
+
+seznam_trid =[]
+for x in range(pocet_klasteru):
+    misto = stredy[x]
+    cetrum = Bod(misto)
+    novacek = Trida([],cetrum)
+    seznam_trid.append(novacek)
+
+for bod in  seznam_bodu:
+    bod.zarad_bod(seznam_trid)
