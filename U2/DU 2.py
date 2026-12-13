@@ -226,6 +226,65 @@ for bod in  seznam_bodu:
 
 
 
+def generuj_nahodny_bod(omezeni = [(0,1000000), (0,1000000)], dim = 2):   #Vygeneruje nahodny bod se souradnicemi v rozmezi danem vstupem. Souradnice pro rychlejsi vypocet celociselne
+
+    souradnice =[]
+    for x in range (dim):
+        souradnice.append(rn.randint(omezeni[x][0], omezeni[x][1]))
+
+    return Bod(souradnice)
+
+
+
+def zasum_bod(bod, klas = None, odchylka = 10):       # Vytvori novy bod se zasumnenimy souradnicemi podle normalniho rozdeleni okolo stareho
+
+    nove_souradnice = []
+
+    for cislo in range (len(bod.souradnice)):
+        sumim = np.random.normal(bod.souradnice[cislo], odchylka )       #Stred je puvodni cislo, odchylka 
+        nove_souradnice.append(bod.souradnice[cislo] + sumim)
+
+    return Bod(nove_souradnice, klaster = klas)
+
+
+
+
+
+# Tvorba Klastrů
+
+def vytvor_body( pocet_trid = 5, dimenze = 2, dana_centra = None):
+
+    if dana_centra == None:
+        presne_body = []
+        for x in range (pocet_trid):
+            dana_centra.append(generuj_nahodny_bod(dim = dimenze))
+    
+    pocet_bodu_po_tridach = dict()
+    for x in range (pocet_trid):
+        pocet_bodu_po_tridach[x] = rn.randint(0, 1000)
+
+    komplet_body =[]
+
+    for x in range (pocet_trid):
+        while pocet_bodu_po_tridach[x] != 0:
+            komplet_body.append(zasum_bod(dana_centra[x], klas = x))
+            pocet_bodu_po_tridach[x] -= 1
+
+    pouzite_tridy = []
+    for x in dana_centra:
+        pouzite_tridy.append(Trida(prvky=[], centroid =  dana_centra[x], jmeno= x))
+
+    return komplet_body, pouzite_tridy
+
+
+
+
+
+
+
+
+
+
 
 
 
