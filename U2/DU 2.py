@@ -160,10 +160,6 @@ seznam_trid = k_prumer(5, rozsah, seznam_bodu )
 
 
 
-def vytvor_body():
-    pass
-
-
 
 class bod_dendrogramu:
 
@@ -220,3 +216,46 @@ for x in range(pocet_klasteru):
 
 for bod in  seznam_bodu:
     bod.zarad_bod(seznam_trid)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Vzorovy beh
+seznam_bodu, seznam_trid=vytvor_body()
+
+
+rozsah = rozsah_dat(seznam_bodu)
+vlastni_vysledek = k_prumer (5, rozsah, seznam_bodu)
+kontrola_knihovnou = knihovni_reseni(seznam_bodu)
+
+plotuj(seznam_bodu, vlastni_vysledek, [0,1])
+print (kontrolni_matice(vlastni_vysledek))
+plotuj(seznam_bodu, kontrola_knihovnou, [0,1])
+print (kontrolni_matice(kontrola_knihovnou))
