@@ -56,8 +56,12 @@ class Trida:
 def vzdalenost (bod_1, bod_2):                  # Vzdalenost 2 bodu euklidovsky - jelikoz jde jen o porovnani, neodmocnujeme!!!!
 
     euklid = 0
-    for x in range(len(bod_1.souradnice)):
-        euklid += (abs(bod_1.souradnice[x] - bod_2.souradnice[x]))**2
+    if type(bod_2) == Bod:
+        for x in range(len(bod_1.souradnice)):
+            euklid += (abs(bod_1.souradnice[x] - bod_2.souradnice[x]))**2
+    else:                                               #Jde o tridu zastupovanou svym centrem
+        for x in range(len(bod_1.souradnice)):
+            euklid += (abs(bod_1.souradnice[x] - (bod_2.centroid).souradnice[x]))**2
     return euklid
 
 
