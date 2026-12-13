@@ -205,7 +205,7 @@ def knihovni_reseni(seznam_bodu):
     ciste_souradnice = np.array([])
 
     for bod in seznam_bodu:
-        ciste_souradnice = np.append(ciste_souradnice, bod)
+        ciste_souradnice = np.append(ciste_souradnice, bod.souradnice)
 
     pocet_klasteru = 5
     kmeans = KMeans(n_clusters= pocet_klasteru, random_state=0, n_init="auto").fit(ciste_souradnice)
