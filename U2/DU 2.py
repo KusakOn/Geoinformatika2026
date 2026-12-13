@@ -84,7 +84,7 @@ def k_prumer (k, rozsah, seznam_bodu):      #Vlastni implemenetace metody k-mean
             umisteni.append(rn.randint(int(rozsah[y][0]), int( rozsah[y][1])))     #Souradnice cetra nahodne v rozsahu dat
 
         novy_centroid = Bod(umisteni)
-        seznam_trid.append(Trida([],novy_centroid))
+        seznam_trid.append(Trida([],novy_centroid, jmeno = x))
     
     pocitadlo = 0
     zastavit = False
