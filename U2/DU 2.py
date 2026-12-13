@@ -5,9 +5,9 @@ import rasterio as rs
 
 class Bod:
 
-    def __init__(self, souradnice, typ_pokryvu = None ):
+    def __init__(self, souradnice, klaster = None ):
         self.souradnice = souradnice
-        self.corine = typ_pokryvu
+        self.klaster = klaster
 
 
     def nejblizsi (self, kandidati):             # Najdeme nejblizsi bod ze seznamu kandidatu
@@ -29,9 +29,10 @@ class Bod:
 
 class Trida:
 
-    def __init__(self, prvky, bod):
+    def __init__(self, prvky, bod, jmeno = None):
         self.centroid = bod
         self.prvky = prvky
+        self.jmeno = jmeno
 
     def aktualizuj_centroid(self):
 
