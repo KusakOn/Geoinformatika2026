@@ -84,12 +84,12 @@ def k_prumer (k, rozsah, seznam_bodu):      #Vlastni implemenetace metody k-mean
             umisteni.append(rn.randint(int(rozsah[y][0]), int( rozsah[y][1])))     #Souradnice cetra nahodne v rozsahu dat
 
         novy_centroid = Bod(umisteni)
-        seznam_trid.append(Trida({},novy_centroid))
+        seznam_trid.append(Trida([],novy_centroid))
     
     pocitadlo = 0
     zastavit = False
 
-    while zastavit or pocitadlo == 1000:                               # Iterujeme pohyby centra, zastavime pokud - A moc opakovani, nebo B centroidy se moc nehybou
+    while not zastavit and pocitadlo != 1000:                               # Iterujeme pohyby centra, zastavime pokud - A moc opakovani, nebo B centroidy se moc nehybou
         presnost = iterace(seznam_bodu, seznam_trid)                   # Jedna iterace
 
         if (pocitadlo > 10 and presnost < 100):             
@@ -103,7 +103,7 @@ def k_prumer (k, rozsah, seznam_bodu):      #Vlastni implemenetace metody k-mean
 def iterace ( seznam_bodu, seznam_trid):            # Jedna iterace s pohybem centroidu
 
     for trida in seznam_trid:                       # Kazdou tridu nema na zacatku zadny prvek
-        trida.prvky={}
+        trida.prvky=[]
     for bod in seznam_bodu:                         # Kazdy bod priradime k nejblizsi
         bod.zarad_bod(seznam_trid)
 
