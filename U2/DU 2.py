@@ -50,7 +50,7 @@ class Trida:
         pohyb = vzdalenost(self.centroid, novy)
 
         self.centroid = novy
-        return novy
+        return pohyb
 
     
 def vzdalenost (bod_1, bod_2):                  # Vzdalenost 2 bodu euklidovsky - jelikoz jde jen o porovnani, neodmocnujeme!!!!
