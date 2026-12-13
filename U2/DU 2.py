@@ -272,8 +272,8 @@ def vytvor_body( pocet_trid = 5, dimenze = 2, dana_centra = None):
             pocet_bodu_po_tridach[x] -= 1
 
     pouzite_tridy = []
-    for x in dana_centra:
-        pouzite_tridy.append(Trida(prvky=[], centroid =  dana_centra[x], jmeno= x))
+    for x in range(len(dana_centra)):
+        pouzite_tridy.append(Trida(prvky=[], bod =  dana_centra[x], jmeno= x))
 
     return komplet_body, pouzite_tridy
 
