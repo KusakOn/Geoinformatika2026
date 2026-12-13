@@ -256,7 +256,7 @@ def zasum_bod(bod, klas = None, odchylka = 10):       # Vytvori novy bod se zasu
 def vytvor_body( pocet_trid = 5, dimenze = 2, dana_centra = None):
 
     if dana_centra == None:
-        presne_body = []
+        dana_centra = []
         for x in range (pocet_trid):
             dana_centra.append(generuj_nahodny_bod(dim = dimenze))
     
