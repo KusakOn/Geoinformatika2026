@@ -57,7 +57,7 @@ def vzdalenost (bod_1, bod_2):                  # Vzdalenost 2 bodu euklidovsky 
 
     euklid = 0
     for x in range(len(bod_1.souradnice)):
-        euklid += (abs(bod_1.sporadnice[x] - bod_2.souradnice[x]))**2
+        euklid += (abs(bod_1.souradnice[x] - bod_2.souradnice[x]))**2
     return euklid
 
 
