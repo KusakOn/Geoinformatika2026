@@ -199,25 +199,29 @@ def minimum_matice ():
 
 
 from sklearn.cluster import KMeans
-ciste_souradnice = np.array([])
 
-for bod in seznam_bodu:
-    ciste_souradnice[0].append(bod.souradnice)
+def knihovni_reseni(seznam_bodu):
 
-pocet_klasteru = 5
-kmeans = KMeans(n_clusters= pocet_klasteru, random_state=0, n_init="auto").fit(ciste_souradnice)
-stredy = kmeans.cluster_centers_
+    ciste_souradnice = np.array([])
 
-seznam_trid =[]
-for x in range(pocet_klasteru):
-    misto = stredy[x]
-    cetrum = Bod(misto)
-    novacek = Trida([],cetrum)
-    seznam_trid.append(novacek)
+    for bod in seznam_bodu:
+        ciste_souradnice = np.append(ciste_souradnice, bod)
 
-for bod in  seznam_bodu:
-    bod.zarad_bod(seznam_trid)
+    pocet_klasteru = 5
+    kmeans = KMeans(n_clusters= pocet_klasteru, random_state=0, n_init="auto").fit(ciste_souradnice)
+    stredy = kmeans.cluster_centers_
 
+    seznam_trid =[]
+    for x in range(pocet_klasteru):
+        misto = stredy[x]
+        cetrum = Bod(misto)
+        novacek = Trida([],cetrum, jmeno=x)
+        seznam_trid.append(novacek)
+
+    for bod in  seznam_bodu:
+        bod.zarad_bod(seznam_trid)
+
+    return seznam_trid
 
 
 
