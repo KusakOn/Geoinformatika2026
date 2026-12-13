@@ -14,9 +14,9 @@ class Bod:
         minimum = 0
         nalez = False
         for prvek in kandidati:
-            vzdalenost( self, prvek)
-            if (vzdalenost < minimum or nalez == False):
-                minimim = vzdalenost
+            dalka = vzdalenost( self, prvek)
+            if (dalka < minimum or nalez == False):
+                minimim = dalka
                 nalez = prvek
 
         return prvek
