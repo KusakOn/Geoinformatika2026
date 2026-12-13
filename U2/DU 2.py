@@ -16,10 +16,10 @@ class Bod:
         for prvek in kandidati:
             dalka = vzdalenost( self, prvek)
             if (dalka < minimum or nalez == False):
-                minimim = dalka
+                minimum = dalka
                 nalez = prvek
 
-        return prvek
+        return nalez
 
     def zarad_bod (self, tridy):                  #Priradi bod do tridy k nejblizsimu centroidu
         kam = self.nejblizsi( tridy)
