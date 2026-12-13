@@ -240,7 +240,14 @@ for bod in  seznam_bodu:
 
 
 
+def kontrolni_matice(seznam_trid):                                #Vytvori chybovou matici --> orientace urcena faktem, ze vsechny body zarazene do jedne tridy jsou v radku
+    matice = np.zeros((len(seznam_trid), len(seznam_trid)))
 
+    for t in seznam_trid:
+        for p in t.prvky:
+            matice[t.jmeno][p.klaster] +=1
+
+    return matice
 
 
 
